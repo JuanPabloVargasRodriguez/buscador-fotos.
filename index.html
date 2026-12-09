@@ -199,6 +199,7 @@ function card(r,i,big){
    <div class="info">
     <div class="code">${esc(r.code)}</div>
     <div class="desc">${esc(r.desc||(CAT[r.code]||[])[0]||'')}</div>
+    ${CAT[r.code]&&r.desc&&CAT[r.code][0]!==r.desc?`<div class="meta">✓ En Fair Play: ${esc(CAT[r.code][0])}</div>`:''}
     <div class="meta">${[r.type,r.brand,r.div,r.stock!==''&&r.stock!=null?'Stock '+r.stock:'',r.row?'Fila '+r.row:''].filter(Boolean).map(esc).join(' · ')}</div>
     <div class="links">${l?`<a href="${l.u}" target="_blank" rel="noopener">${l.t}</a>`:''}<a class="big" hidden target="_blank" rel="noopener">Ver foto grande</a>
      <label class="chk" style="font-size:13px"><input type="checkbox" data-done="${esc(r.code)}"${done[r.code]?' checked':''}> Listo</label></div>
