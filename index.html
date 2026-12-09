@@ -184,7 +184,7 @@ function boot(el){
     if(tag){tag.textContent=src[s].t;tag.className='tag'+(src[s].k?' '+src[s].k:'');tag.hidden=false}
   };
   el.onerror=()=>{s++;el.dataset.s=s;go()};
-  el.onload=()=>{if(el.naturalWidth<20){s++;go()}};
+  el.onload=()=>{if(el.naturalWidth<20){s++;go();return}const a=el.closest('.card')?.querySelector('.big');if(a){a.href=el.src.replace('wid=600','wid=1600').replace('-500-500/','-1200-1200/');a.hidden=false}};
   go();
 }
 function showNone(tag,r){
@@ -200,7 +200,7 @@ function card(r,i,big){
     <div class="code">${esc(r.code)}</div>
     <div class="desc">${esc(r.desc||(CAT[r.code]||[])[0]||'')}</div>
     <div class="meta">${[r.type,r.brand,r.div,r.stock!==''&&r.stock!=null?'Stock '+r.stock:'',r.row?'Fila '+r.row:''].filter(Boolean).map(esc).join(' · ')}</div>
-    <div class="links">${l?`<a href="${l.u}" target="_blank" rel="noopener">${l.t}</a>`:''}${!CAT[r.code]&&isUA(r)?`<a href="https://www.underarmour.com/es-cl/search?q=${encodeURIComponent(r.code)}" target="_blank" rel="noopener">Ver en Under Armour</a>`:''}
+    <div class="links">${l?`<a href="${l.u}" target="_blank" rel="noopener">${l.t}</a>`:''}<a class="big" hidden target="_blank" rel="noopener">Ver foto grande</a>
      <label class="chk" style="font-size:13px"><input type="checkbox" data-done="${esc(r.code)}"${done[r.code]?' checked':''}> Listo</label></div>
    </div></article>`;
 }
